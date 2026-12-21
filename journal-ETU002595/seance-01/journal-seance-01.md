@@ -32,10 +32,9 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 19 : 50 | 1 | Remplissage des trous du fichier liste.html et ajout des 3 autres équipements avec les statuts demandés | | |
-| 21 : 00 | 1 | Comparaison des écran avec et sans la balise   <meta name="viewport" content="width=device-width, initial-scale=1">
- | | |
-| | 3 | | | |
+| 19 : 50 | 1 | Squelette liste.html complété (10 trous), 3 équipements saisis| Validateur W3C erreur 503 (Service Unavailable) ||
+|| 2 | | | |
+|| 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
