@@ -18,11 +18,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☑ | ☐ |
+| Formulaire HTML | ☐ | ☐ | ☑ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☑ | ☐ | ☐ |
+| Grille Bootstrap | ☐ | ☑ | ☐ | ☐ |
+| Tests responsive | ☐ | ☑ | ☐ | ☐ |
 
 ---
 
@@ -32,8 +32,9 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
+| 19 : 50 | 1 | Remplissage des trous du fichier liste.html et ajout des 3 autres équipements avec les statuts demandés | | |
+| 21 : 00 | 1 | Comparaison des écran avec et sans la balise   <meta name="viewport" content="width=device-width, initial-scale=1">
+ | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -43,7 +44,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : meta viewport permet d'adapter l'affichage d'une page à la taille de l'écran. Avec la ligne, le contenu de la pages est plus lisible sur un plus petit écran comme sur un écran de téléphone alors que sans la ligne, la page s'affiche comme sur un ordinateur ce qui rend le contenu illisible. On sépare thead et tbody parce que thead représente les titres ou en-tête du tableau et tbody les données du tableau. Et cela permet aussi d'appliquer des CSS différents pour chaque élément.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
