@@ -33,7 +33,7 @@ Une ligne par étape, remplie pendant le travail.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 19 : 50 | 1 | Squelette liste.html complété (10 trous), 3 équipements saisis| Validateur W3C erreur 503 (Service Unavailable) ||
-|| 2 | | | |
+|21 : 55 | 2 | Squelette formulaire.html complété, ajout de mes équipements | | |
 || 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -47,7 +47,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : La différence entre l'id et le name se trouve au niveau de leur utilisation. L'id permet d'identifier un élément des autres (comme un numéro d'un joueur), et le name permet de savoir à quel groupe il appartient (comme des joueurs appartenant à une même équipe ou comme pour des boutons radio). Name nous servira en PHP parce qu'on va récupérer et traiter sa valeur.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
