@@ -163,21 +163,21 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : Bootstrap 
 - **Une notion encore floue** :
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 20 %
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☑ | ☐ |
+| Formulaire HTML | ☐ | ☐ | ☑ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☑ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | ☑ | ☐ |
+| Tests responsive | ☐ | ☐ | ☑ | ☐ |
 
 ---
 
