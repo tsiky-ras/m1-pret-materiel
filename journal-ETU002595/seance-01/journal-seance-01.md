@@ -34,9 +34,9 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 19 : 50 | 1 | Squelette liste.html complété (10 trous), 3 équipements saisis| Validateur W3C erreur 503 (Service Unavailable) ||
 |21 : 55 | 2 | Squelette formulaire.html complété, ajout de mes équipements | | |
-|18 : 00| 3 | Habillage Bootstrap des pages liste.html et formulaire.html | A choisir les bonnes classes à utiliser| Se baser sur la documentation et demander à l'IA de m'expliquer pourquoi choisir telles ou telles classees|
-| | 4 | | | |
-| | 5 | | | |
+|18 : 00 | 3 | Habillage Bootstrap des pages liste.html et formulaire.html | A choisir les bonnes classes à utiliser| Se baser sur la documentation et demander à l'IA de m'expliquer pourquoi choisir telles ou telles classees|
+|19 : 25 | 4 | Tester le responsive  | | |
+|19 : 55 | 5 | Construction de la page detail.html || |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -51,7 +51,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : La navigation se replie quand la largeur de l'écran est inférieure à 992 px. C'est la classe navbar-expand-lg qui commande ce seuil.
 
 ---
 
