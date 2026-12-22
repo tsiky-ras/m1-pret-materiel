@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 19 : 50 | 1 | Squelette liste.html complété (10 trous), 3 équipements saisis| Validateur W3C erreur 503 (Service Unavailable) ||
 |21 : 55 | 2 | Squelette formulaire.html complété, ajout de mes équipements | | |
-|| 3 | | | |
+|18 : 00| 3 | Habillage Bootstrap des pages liste.html et formulaire.html | A choisir les bonnes classes à utiliser| Se baser sur la documentation et demander à l'IA de m'expliquer pourquoi choisir telles ou telles classees|
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -61,25 +61,43 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : partie 3, niveau 2 (navigation)
+- **Essai seul avant le prompt** (durée, résultat) : 30 minutes ; ma page avait une navigation HTML simple (`<nav>` avec trois liens `<a>`) sans Bootstrap, et je ne savais pas quel composant utiliser pour obtenir une barre qui se replie sur mobile.
+- **Prompt envoyé** : « En m'appuyant sur la documentation officielle de Bootstrap 5.3, qu'est-ce que je dois utiliser et comment pour faire une barre responsive avec marque, 2 liens, bouton de repli sur mobile, lien de la page courante visible ? »
+- **Réponse retenue** (résumé) : utiliser le composant Navbar : `navbar navbar-expand-lg` pour la barre responsive, `navbar-brand` pour la marque, `navbar-toggler` avec `data-bs-toggle="collapse"` et `data-bs-target` pour le bouton de repli, `collapse navbar-collapse` pour la zone qui se replie, `navbar-nav` / `nav-item` / `nav-link` pour les liens, et `active` + `aria-current="page"` pour le lien de la page courante. Le fichier `bootstrap.bundle.min.js` doit être chargé pour que le bouton fonctionne.
+- **Réponse rejetée ou modifiée**, avec la raison : je n'ai pas copié l'exemple ; j'ai écrit la navbar moi-même en suivant la liste des classes. J'ai d'abord gardé 3 liens (Accueil, Équipements, Nouveau prêt), puis j'ai supprimé « Accueil » pour respecter la consigne de 2 liens, car la marque mène déjà à l'accueil.
+- **Vérification effectuée** : test dans le navigateur en réduisant la fenêtre pour voir apparaître le bouton ☰ et vérifier que le menu s'ouvre et se ferme.
+- **Apprentissage** : J'ai appris à faire un menu qui se replie sur mobile : le bouton ouvre la zone dont l'`id` correspond à son `data-bs-target`, et `navbar-expand-lg` fixe la largeur à partir de laquelle le menu s'affiche en entier.
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : partie 3, niveau 2 (compréhension de la navigation)
+- **Essai seul avant le prompt** : j'avais écrit ma navbar, elle s'affichait, mais je voulais comprendre le rôle de chaque classe et de chaque attribut.
+- **Prompt envoyé** : « Explique-moi ce qu'on vient de faire ici » (avec le code de ma navbar).
+- **Réponse retenue** : explication partie par partie (barre, conteneur, marque, bouton de repli, zone repliable, liens, lien actif). L'IA a aussi relevé 3 erreurs dans mon code : la zone repliable était un deuxième `<nav>` imbriqué et le premier `<nav>` n'était jamais fermé, `ms-auto` était écrit à côté de l'attribut `class` au lieu d'être dedans, et il y avait 3 liens au lieu de 2.
+- **Réponse rejetée ou modifiée** : aucune ; j'ai corrigé les erreurs moi-même (le `<nav>` intérieur est devenu un `<div>`, `ms-auto` est passé dans `class`).
+- **Vérification effectuée** : rechargement de la page après chaque correction ; les liens se placent bien à droite et le menu s'ouvre sur mobile.
+- **Apprentissage** : J'ai appris que `active` met en évidence le lien de la page courante (il s'affiche plus clair dans la barre sombre), et qu'une classe écrite en dehors de l'attribut `class` est simplement ignorée, sans message d'erreur.
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+### Échange n° 3
+
+- **Partie / niveau** : partie 3, niveau 2 (tous les éléments du tableau des résultats attendus)
+- **Essai seul avant le prompt** : j'avais terminé la navigation et je devais faire les autres éléments (mise en page, tableau, bouton, formulaire, pied de page) sans CSS personnalisé.
+- **Prompt envoyé** : « Il faut que je fasse cela » (avec le tableau des 7 éléments), puis la règle « pas de CSS personnalisé » pour savoir ce qu'elle impliquait.
+- **Réponse retenue** : pour chaque élément, les classes Bootstrap à utiliser : `container` + `my-4` (mise en page), `table table-striped table-hover` et `badge` (tableau), `btn btn-sm btn-outline-primary` (« Voir »), `form-label` / `form-control` / `form-select` et `row` + `col-md-6` (formulaire), `btn btn-primary` (bouton principal), `border-top`, `text-center`, `text-body-secondary` (pied de page). Tout peut se faire avec Bootstrap, donc `style.css` reste vide et il n'y a rien à justifier.
+- **Réponse rejetée ou modifiée** : j'ai ajouté les classes moi-même dans mes fichiers, élément par élément, au lieu de reprendre les extraits de code. Pour le bouton « Enregistrer le prêt », j'ai ajouté un `<div class="mt-3">` autour pour l'espacer du champ Remarques.
+- **Vérification effectuée** : test dans le navigateur après chaque élément pour regarder le résultat (lignes rayées, survol, pastilles de couleur, dates côte à côte en grand écran et l'une sous l'autre en petit écran).
+- **Apprentissage** : J'ai appris à rayer un tableau avec des lignes alternées sombres et claires (`table-striped`), et à mettre deux éléments côte à côte avec `row` et `col-md-6`, qui s'empilent automatiquement sur un petit écran.
+
+### Échange n° 4
+
+- **Partie / niveau** : partie 3, niveau 2 (vérification)
+- **Essai seul avant le prompt** : j'avais appliqué les classes sur `liste.html` et `formulaire.html` et je voulais savoir si tout respectait la consigne.
+- **Prompt envoyé** : « D'après ceci » (avec le tableau des résultats attendus), puis « Donne-moi les corrections s'il y en a ».
+- **Réponse retenue** : un tableau élément par élément (OK / presque / à faire) avec les points à corriger : pastilles placées dans la colonne Référence au lieu de la colonne État, `btn-sm` manquant sur « Voir », `form-control` manquant sur certains champs, les deux dates dans une seule colonne, lien `active` sur la mauvaise page dans `liste.html` (copié depuis le formulaire), `<script>` placé entre `</head>` et `<body>`.
+- **Réponse rejetée ou modifiée** : [à compléter : ce que tu as corrigé ou gardé, par ex. `bg-*` au lieu de `text-bg-*`]
+- **Vérification effectuée** : relecture de chaque page dans le navigateur après correction, en comparant avec le tableau des résultats attendus.
+- **Apprentissage** : J'ai appris qu'il faut vérifier le résultat par rapport à la consigne et pas seulement regarder si « ça s'affiche » : une pastille dans la mauvaise colonne ou un lien actif sur la mauvaise page ne provoquent aucune erreur, mais ne respectent pas la consigne.
 
 ---
 
