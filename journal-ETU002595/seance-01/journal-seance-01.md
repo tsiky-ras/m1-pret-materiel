@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 |21 : 55 | 2 | Squelette formulaire.html complété, ajout de mes équipements | | |
 |18 : 00 | 3 | Habillage Bootstrap des pages liste.html et formulaire.html | A choisir les bonnes classes à utiliser| Se baser sur la documentation et demander à l'IA de m'expliquer pourquoi choisir telles ou telles classees|
 |19 : 25 | 4 | Tester le responsive  | | |
-| | 5 | | | |
+|19 : 55 | 5 | Construction de la page detail.html || |
 | | 6 | | | |
 
 ### Questions posées par le TP
