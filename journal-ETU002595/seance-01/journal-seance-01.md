@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU002595|
 | **Nom et prénom** | RASAMOELINA Tsiky Nomena|
 | **Date** |21/12/26 |
-| **Durée réelle** | |
+| **Durée réelle** | 4 heures |
 | **Dépôt public** |https://github.com/tsiky-ras/m1-pret-materiel.git|
 | **Chemin de ce journal** | `journal-ETU002595/seance-01/journal-seance-01.md` |
 | **Dernier commit** |fdd499c|
@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 |18 : 00 | 3 | Habillage Bootstrap des pages liste.html et formulaire.html | A choisir les bonnes classes à utiliser| Se baser sur la documentation et demander à l'IA de m'expliquer pourquoi choisir telles ou telles classees|
 |19 : 25 | 4 | Tester le responsive  | | |
 |19 : 55 | 5 | Construction de la page detail.html || |
-| | 6 | | | |
+|21 : 00| 6 | Défi au choix : mode sombre | | |
 
 ### Questions posées par le TP
 
@@ -111,10 +111,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-01/captures/`) :
+- **Défi choisi** (A, B, C ou D) : A, thème sombre avec un bouton de bascule en JavaScript. Je l'ai choisi plutôt que B parce qu'il me faisait pratiquer un peu de JavaScript, et qu'il se réalise sans écrire de CSS personnalisé (Bootstrap gère déjà les couleurs des deux modes).
+- **Démarche suivie** : IA utilisée pour brouillonner les étapes (par où commencer), puis code écrit et testé moi-même. Choix effectués et justification :
+  1. **Tester d'abord à la main** `data-bs-theme="dark"` sur `<html>` : pour vérifier que Bootstrap change bien toute la page avec ce seul attribut avant d'écrire du code. Le défi est de changer cet attribut quand on clique.
+  2. **Attribut placé sur `<html>`** (`document.documentElement`) et pas sur `<body>` : l'attribut s'applique à toute la page, y compris à la balise racine, et c'est l'emplacement indiqué dans la documentation Bootstrap dans Customize, Color modes.
+  3. **Bouton placé dans la navbar** avec un `id="btn-theme"` : il est visible sur toutes les pages au même endroit, et l'`id` permet de le retrouver en JavaScript avec `getElementById`.
+  4. **Un seul fichier `js/theme.js`** partagé par toutes les pages : éviter de copier le même script dans chaque page ; une correction se fait à un seul endroit.
+  5. **Navbar : suppression de `data-bs-theme` sur le `<nav>` et remplacement de `bg-dark` / `bg-light` par `bg-body-tertiary`** : un `data-bs-theme` sur la navbar était prioritaire sur celui de `<html>`, donc la navbar ne changeait pas de couleur et ses textes restaient foncés. `bg-body-tertiary` est une couleur Bootstrap qui s'adapte au thème.
+- **Résultat** (captures dans `journal/seance-01/captures/`) : le bouton fait basculer la page entre mode clair et mode sombre (fond, tableau, formulaire, carte et navbar).
 - **Limites constatées** :
+  - Le thème n'est pas mémorisé : en changeant de page, la page revient en mode clair, car chaque page se recharge depuis zéro. Amélioration possible : enregistrer le choix avec `localStorage` et le relire au chargement.
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
