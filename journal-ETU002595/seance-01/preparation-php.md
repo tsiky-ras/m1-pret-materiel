@@ -4,8 +4,8 @@
 |---|---|
 | **Numéro ETU** | ETU002595 |
 | **Système** (Windows, macOS, Linux et version) | macOS |
-| **Méthode d'installation** | Homebrew|
-| **Durée de l'installation** | |
+| **Méthode d'installation** | Homebrew |
+| **Durée de l'installation** | 10 min |
 
 ## Résultats des tests
 
