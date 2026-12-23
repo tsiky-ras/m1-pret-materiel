@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
+|20:46 | 1 | Initialisation de la base de données |  |  |
 |  | 2 |  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
@@ -43,7 +43,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse : Au premier lancement, la base et les tables sont créées. Aux lancements suivants, les tables existantes sont d'abord supprimées puis recréées. Le résultat est toujours le même, mais les données ajoutées entre temps sont supprimées.
+> PDO::ERRMODE_EXCEPTION : renvoye une exception quand une requête SQL échoue.
+> Le fichier .sqlite n'est pas versionné car il est généré et pas modifié, donc il n'y a aucune version puisque que c'est un fichier binaire, généré à chaque fois.
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
