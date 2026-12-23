@@ -47,8 +47,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->rollBack();   
             throw $ex;
         }
-        header('Location: liste.php');
-        exit;
+          header('Location: detail.php?id=' . $equipement);        
+      exit;
     }
 }
 
