@@ -22,8 +22,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☑  | ☐ |
 | Connexion et requêtes avec PDO | ☐ | ☐ | ☑ | ☐ |
 | Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☑ | ☐ | ☐ |
+| Échappement et failles XSS | ☑ | ☐ | ☐ | ☐ |
 
 ---
 
@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | :---- | :---- | :---- | :---- | :---- |
 |20:46| 1 | Initialisation de la base de données |  |  |
 |21:00| 2 | Alimentation de la page liste.php à avec les données de la base. | Synthaxe pour faire bootstrap des états. | J'ai demandé à l'IA les corrections que je devais faire. |
-|  | 3 |  |  |  |
+|22:00| 3 | Formulaire de prêt en PHP : GET/POST, validation serveur, transaction (prêt + état « Prêté »), redirection. | Synthaxe | Je me suis appuyée sur la documentation officielle |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -54,7 +54,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Après un enregistrement, on est redirigé vers liste.php : F5 recharge seulement la liste. Sans redirection, la dernière requête du navigateur serait le POST du formulaire : F5 renverrait les mêmes données et le prêt serait enregistré deux fois.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -70,12 +70,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 | :---- | :---- | :---- |
-| Formulaire vide |  |  |
-| E-mail invalide |  |  |
-| Retour antérieur à la sortie |  |  |
-| Prêt valide : prêt enregistré, état de l'équipement modifié |  |  |
+| Formulaire vide | Sans novalidate : le navigateur bloque l'envoi. Avec novalidate : la page affiche « Le nom est obligatoire », « E-mail non valide », « Les deux dates sont obligatoires », « Équipement non disponible » | oui |
+| E-mail invalide | Message « L'adresse e-mail n'est pas valide. », et les autres valeurs restent dans le formulaire | oui |
+| Retour antérieur à la sortie | Message « Le retour prévu ne peut pas être avant la sortie. » (le navigateur ne bloque pas ce cas) |  oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Redirection vers liste.php, l'équipement apparaît en « Prêté » et n'est plus proposé dans le formulaire | oui |
 | Actualisation (F5) après enregistrement |  |  |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement |  |  |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Dans les outils de développement, change le value d'une <option> en 2 (l'équipement prêté), puis envoie : message « Cet équipement n'est pas disponible. », rien n'est enregistré | oui |
 
 ---
 
