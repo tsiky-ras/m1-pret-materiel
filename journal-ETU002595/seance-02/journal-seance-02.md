@@ -6,7 +6,7 @@
 | **Nom et prénom** | RASAMOELINA Tsiky Nomena |
 | **Date** | 22/12/26 |
 | **Durée réelle** |  |
-| **Dépôt public** |  |
+| **Dépôt public** |https://github.com/tsiky-ras/m1-pret-materiel.git|
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** |  |
 | **Système et version de PHP** | macOS, PHP 8.6.1  |
@@ -31,8 +31,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|20:46 | 1 | Initialisation de la base de données |  |  |
-|  | 2 |  |  |  |
+|20:46| 1 | Initialisation de la base de données |  |  |
+|21:00| 2 | Alimentation de la page liste.php à avec les données de la base. | Synthaxe pour faire bootstrap des états. | J'ai demandé à l'IA les corrections que je devais faire. |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -49,7 +49,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : `<?= ... ?>` et `<?php echo ... ?>` on utilise les deux pour afficher une valeur, mais <?php > est utiliser pour tout exemple les if, foreach... alors que `<?= ... ?>` seulement pour afficher des valeurs.
+> On utilise `(int)` devant `$eq['id']` pour que peu importe le type de la valeur dans $eq['id'], on le changera en type int.
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
@@ -104,25 +105,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** (durée, résultat) :  
-- **Prompt envoyé** :  
-- **Réponse retenue** (résumé) :  
+- **Partie / niveau** : Partie 2 - niveau 1
+- **Essai seul avant le prompt** (durée, résultat) :  8 min
+- **Prompt envoyé** :  Corriger de ma boucle 
+    <?php foreach ($equipements as $eq): 
+        if ($eq['etat'] === 'Disponible') {
+            $eq['etat'] = ?><span class="badge bg-success">Disponible</span><?php;
+        } elseif ($eq['etat'] === 'Prêté') {
+            $eq['etat'] = ?><span class="badge bg-warning text-dark">Prêté</span><?php;
+        } elseif ($eq['etat'] === 'En panne') {
+            $eq['etat'] = '<span class="badge bg-danger">En panne</span>';
+        }
+    ?>
+    pour mettre des pastilles de couleurs en fonction des états équipement.
+- **Réponse retenue** (résumé) : dans la boucle, stocker dans une variable la classe Bootstrap correspondant à l'état, puis l'utiliser dans l'attribut `class` de l'élément à styliser (`<span class="badge <?= $classe ?>">`). 
 - **Réponse rejetée ou modifiée**, avec la raison :  
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :  
-- **Apprentissage** (une phrase, avec vos mots) :
-
-### Échange n° 2
-
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** :  
-- **Prompt envoyé** :  
-- **Réponse retenue** :  
-- **Réponse rejetée ou modifiée** :  
-- **Vérification effectuée** :  
-- **Apprentissage** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :  Modification et test dans le navigateur
+- **Apprentissage** (une phrase, avec vos mots) : Stocker dans une variable la class Bootstrap et l'appeler ensuite dans l'élément à styliser.
 
 ---
 
