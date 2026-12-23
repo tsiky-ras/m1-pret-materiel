@@ -34,7 +34,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |20:46| 1 | Initialisation de la base de données |  |  |
 |21:00| 2 | Alimentation de la page liste.php à avec les données de la base. | Synthaxe pour faire bootstrap des états. | J'ai demandé à l'IA les corrections que je devais faire. |
 |22:00| 3 | Formulaire de prêt en PHP : GET/POST, validation serveur, transaction (prêt + état « Prêté »), redirection. | Synthaxe | Je me suis appuyée sur la documentation officielle |
-|  | 4 |  |  |  |
+|22:30 | 4 | Affichage de l'équipement et de son historique depuis la base, 404 si id invalide, bouton « Emprunter » conditionnel, redirection du formulaire vers le détail. |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 |  | 7 |  |  |  |
