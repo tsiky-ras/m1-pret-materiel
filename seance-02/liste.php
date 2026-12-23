@@ -1,3 +1,10 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -39,32 +46,27 @@
         </tr>
       </thead>
       <tbody>
+      <?php foreach ($equipements as $eq):
+        if ($eq['etat'] === 'Disponible') {
+            $classe = 'bg-success';
+        } elseif ($eq['etat'] === 'Prêté') {
+            $classe = 'bg-warning text-dark';
+        } else {
+            $classe = 'bg-danger';
+        }
+      ?>
         <tr>
-          <td>VP-001</td>
-          <td>Vidéoprojecteur</td>
-          <td><span class="badge text-bg-success">Disponible</span></td>
-          <td><a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a></td>
+          <td><?= e($eq['reference']) ?></td>
+          <td><?= e($eq['designation']) ?></td>
+          <td><span class="badge <?= $classe ?>"><?= e($eq['etat']) ?></span></td>
+          <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
         </tr>
-        <!-- à ajouter : 3 autres équipements -->
-        <tr>
-          <td>CAM-002</td>
-          <td>Caméra HD</td>
-          <td><span class="badge text-bg-warning">En prêt</span></td>
-          <td><a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a></td>
-        </tr>
-        <tr>
-          <td>LAP-003</td>
-          <td>Ordinateur portable</td>
-        <td><span class="badge text-bg-success">Disponible</span></td>
-          <td><a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a></td>
-        </tr>
-        <tr>
-          <td>MIC-004</td>
-          <td>Microphone</td>
-          <td><span class="badge text-bg-danger">En réparation</span></td>
-          <td><a href="detail.html" class="btn btn-sm btn-outline-primary">Voir</a></td>
-        </tr>
-      </tbody>
+      <?php endforeach;?>
+      <?php if (count($equipements) === 0): ?>
+        <tr><td colspan="4" class="text-center">Aucun équipement trouvé.</td></tr>
+      <?php endif; ?>
+    </tbody>
+
     </table>
 </main>
 
