@@ -63,7 +63,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Comportement dans la page équipement : Le script est enregistré tel quel dans la base. Sans échappement, il est écrit directement dans le HTML de la page : le navigateur le prend pour du code et l'exécute, donc la fenêtre s'affiche à chaque ouverture de la page.
+> Réponse : Non, une requête protéger ne permet pas de protéger à elle seule l'application, elle ne protège que la base et pas l'affichage. L'échappement HTML et la requête préparée ne sont pas intérchangeables car même si les deux protègent tous les deux l'application, ils les protègent à des endroits différents. L'un protège la base et l'autre l'affichage. 
 
 ---
 
