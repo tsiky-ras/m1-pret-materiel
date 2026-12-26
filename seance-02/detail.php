@@ -67,5 +67,7 @@ include __DIR__ . '/inc/header.php';
         <?php endif; ?>
         </ul>
     <?php endif; ?>
-    </main>
+    <?php if ($equipement['etat'] === 'Prêté'): ?>
+        <a href="retour.php?id=<?= (int) $equipement['id'] ?>" class="btn btn-primary">Enregistrer le retour</a>
+    <?php endif; ?>    </main>
 <?php include __DIR__ . '/inc/footer.php'; ?>
