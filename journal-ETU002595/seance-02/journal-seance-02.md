@@ -63,7 +63,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Comportement dans la page équipement : Le script est enregistré tel quel dans la base. Sans échappement, il est écrit directement dans le HTML de la page : le navigateur le prend pour du code et l'exécute, donc la fenêtre s'affiche à chaque ouverture de la page.
+> Réponse : Non, une requête protéger ne permet pas de protéger à elle seule l'application, elle ne protège que la base et pas l'affichage. L'échappement HTML et la requête préparée ne sont pas intérchangeables car même si les deux protègent tous les deux l'application, ils les protègent à des endroits différents. L'un protège la base et l'autre l'affichage. 
 
 ---
 
@@ -84,11 +85,17 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :  
-- **Recherche normale** (valeur saisie et résultat) :  
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :  
+- **Requête avec concaténation** (copiez la ligne de code) :
+  `$sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";`  
+- **Recherche normale** (valeur saisie et résultat) : `Caméra` : un seul équipement affiché, CA-007 Caméra. La recherche fonctionne.  
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
+  - Requête obtenue : `SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference`
+  - Résultat affiché : les 4 équipements, alors qu'aucune désignation ne contient ce texte.
+  - Explication : l'apostrophe saisie ferme la chaîne SQL, et la suite est exécutée comme du SQL au lieu d'être cherchée comme du texte. C'est une injection SQL. Ici, c'est `designation LIKE '%'` qui est vrai pour toutes les lignes ; `'1'='1%'` est faux, car le `%` final du code se colle au `1`.  
 - **Correction appliquée** (copiez la ligne de code) :  
-- **Résultat après correction** :
+$stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE :q ORDER BY reference');
+$stmt->execute(['q' => '%' . $q . '%']);
+- **Résultat après correction** : la recherche `' OR '1'='1` affiche « Aucun équipement trouvé. » au lieu des 4 équipements, et `Caméra` affiche toujours un seul équipement.
 
 ### Expérience B : faille XSS
 
