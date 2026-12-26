@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |21:00| 2 | Alimentation de la page liste.php à avec les données de la base. | Synthaxe pour faire bootstrap des états. | J'ai demandé à l'IA les corrections que je devais faire. |
 |22:00| 3 | Formulaire de prêt en PHP : GET/POST, validation serveur, transaction (prêt + état « Prêté »), redirection. | Synthaxe | Je me suis appuyée sur la documentation officielle |
 |22:30 | 4 | Affichage de l'équipement et de son historique depuis la base, 404 si id invalide, bouton « Emprunter » conditionnel, redirection du formulaire vers le détail. |  |  |
-|  | 5 |  |  |  |
+| 16 : 45 | 5 | Factorisation |  |  |
 |  | 6 |  |  |  |
 |  | 7 |  |  |  |
 
@@ -58,7 +58,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : 36 lignes étaient identiques dans les 3 pages avant la factorisation.
+> include et require permet tous les deux d'importer des fichiers mais require veut dire que le fichier est obligatoire et s'il n'existe pas ou est introuvable, l'execution est interrompue et un erreur s'affiche tandis que pour include, une erreur s'affiche mais l'execution est en cours. Il sera difficile de maintenir et de comprendre le projet à cause de cette pratique parce que si par exemple le chemin du fichier a été changé, ou si une variable a été changée, le programme ne marche plus, et pour la maintenance, il sera difficile de chercher où est ce que le variable a été déclarée.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
