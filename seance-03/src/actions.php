@@ -8,7 +8,7 @@ function action_accueil(): void
 // GET /equipements
 function action_liste(): void
 {
-    $q = trim($_GET['q'] ?? '');
+    $q = trim(champ($_GET, 'q'));
 
     $stmt = connecter()->prepare('SELECT * FROM equipements WHERE designation LIKE :q ORDER BY reference');
     $stmt->execute(['q' => '%' . $q . '%']);
@@ -28,7 +28,7 @@ function action_formulaire(): void
     $saisie = [
         'emprunteur'  => '',
         'email'       => '',
-        'equipement'  => (int) ($_GET['equipement'] ?? 0),
+        'equipement'  => (int) (champ($_GET, 'equipement')),
         'date_sortie' => '',
         'date_retour' => '',
         'remarques'   => '',
@@ -41,12 +41,12 @@ function action_formulaire(): void
 function action_enregistrer(): void
 {
     $saisie = [
-        'emprunteur'  => trim($_POST['emprunteur'] ?? ''),
-        'email'       => trim($_POST['email'] ?? ''),
-        'equipement'  => (int) ($_POST['equipement'] ?? 0),
-        'date_sortie' => $_POST['date_sortie'] ?? '',
-        'date_retour' => $_POST['date_retour'] ?? '',
-        'remarques'   => trim($_POST['remarques'] ?? ''),
+        'emprunteur'  => trim(champ($_POST, 'emprunteur')),
+        'email'       => trim(champ($_POST, 'email')),
+        'equipement'  => (int) (champ($_POST, 'equipement')),
+        'date_sortie' => champ($_POST, 'date_sortie'),
+        'date_retour' => champ($_POST, 'date_retour'),
+        'remarques'   => trim(champ($_POST, 'remarques')),
     ];
     $pdo = connecter();
     $erreurs = [];
@@ -115,7 +115,7 @@ function action_retour(int $id): void
         erreur(409, 'Ce prêt est déjà rendu.');
     }
 
-    $date_retour = $_POST['date_retour'] ?? '';
+    $date_retour = champ($_POST, 'date_retour');
     $erreurs = [];
 
     if ($date_retour === '') {
@@ -183,9 +183,9 @@ function afficher_fiche(int $id, string $date_retour, array $erreurs): void
 // Affiche le formulaire de prêt, vide ou avec les valeurs déjà saisies
 function afficher_formulaire(array $saisie, array $erreurs): void
 {
-    $equipements = connecter()
-        ->query("SELECT id, reference, designation FROM equipements WHERE etat = 'Disponible' ORDER BY reference")
-        ->fetchAll();
+    $stmt = connecter()->prepare('SELECT id, reference, designation FROM equipements WHERE etat = ? ORDER BY reference');
+    $stmt->execute(['Disponible']);
+    $equipements = $stmt->fetchAll();
 
     vue('formulaire', [
         'saisie'      => $saisie,

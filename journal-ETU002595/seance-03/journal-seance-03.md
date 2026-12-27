@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU002595 |
 | **Nom et prénom** | RASAMOELINA Tsiky Nomena |
 | **Date** | 26/12/26 |
-| **Durée réelle** | |
+| **Durée réelle** | 3 heures |
 | **Dépôt public** |https://github.com/tsiky-ras/m1-pret-materiel.git|
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
 | **Dernier commit** | |
@@ -141,7 +141,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| `Uncaught TypeError: trim(): Argument #1 ($string) must be of type string, array given` (`src/actions.php`, ligne 11) | `/equipements?q[]=a` envoie un tableau au lieu d'un texte | Fonction `champ()` dans `helpers.php`, qui renvoie toujours du texte | Vérifier le type de tout ce qui vient du navigateur |
 
 ---
 
@@ -221,11 +221,11 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☑ | ☐ |
+| Écrire une expression régulière simple | ☐ | ☑ | ☐ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☑ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☑ | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☑ | ☐ |
 
 ---
 

@@ -12,6 +12,13 @@ function e(?string $texte): string
     return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
 }
 
+// Lit un champ de $_GET ou $_POST : chaîne vide s'il est absent ou si c'est un tableau
+function champ(array $source, string $nom): string
+{
+    $valeur = $source[$nom] ?? '';
+    return is_string($valeur) ? $valeur : '';
+}
+
 // Construit une adresse de l'application à partir de la racine du site
 function url(string $chemin): string
 {
