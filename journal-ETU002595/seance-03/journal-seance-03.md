@@ -38,7 +38,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 20:30 | 1 | Configuration, connexion unique, `chemin_courant()` et `index.php` | `/equipements/` gardait sa barre finale | Utiliser `rtrim` et appeler `chemin_courant()` dans `index.php` |
 | 21:30 | 2 | Routes, routeur `repartir()` et actions provisoires | |
 | 18:00 | 3 | Migration des pages : actions, gabarits, `layout.php` et `vue()` | `css/` et `js/` inaccessibles, car hors de `public/` | Dossiers déplacés dans `public/` et liens avec `url()` |
-| | 4 | | | |
+| 18 : 45 | 4 | Test des neuf requêtes du routeur avec `curl` | Choisir le code pour un prêt déjà rendu | Code 409 : le prêt existe, mais il est déjà rendu |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -84,17 +84,17 @@ Serveur lancé depuis `seance-03/` avec `php -S localhost:8000 -t public`.
 
 ## 3. Tests du routeur (partie 4)
 
-| Test | Résultat observé | Conforme à l'attendu ? |
-|---|---|---|
-| `GET /` | méthode : GET, URI et chemin : / , Requête : vide | OUI |
-| `GET /equipements/` | Méthode : GET, URI et chemin : /equipements | OUI |
-| `GET /equipements/3?q=x` | Méthode : GET, URI : /equipements/3?q=x`,Chemin : /equipements/3, Requête  : q=x` | OUI |
-| `GET /equipements/999` | Méthode : GET, URI et chemin : /equipements/999, Requête : vide | OUI |
-| `GET /equipements/abc` | Méthode : GET, URI et chemin :  /equipement/abc, Requête : vide | OUI|
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| Test | Code attendu | Code obtenu | Justification |
+|---|---|---|---|
+| `GET /` | 200 | 200 | Page d'accueil |
+| `GET /equipements/` | 200 | 200 | `rtrim` enlève la barre finale : même page que `/equipements` |
+| `GET /equipements/3?q=x` | 200 | 200 | `parse_url` ignore `?q=x` : fiche de l'équipement 3 |
+| `GET /equipements/999` | 404 | 404 | La route existe, mais pas l'équipement |
+| `GET /equipements/abc` | 404 | 404 | `(\d+)` n'accepte que des chiffres : aucune route |
+| `POST /equipements` | 405 | 405 | L'adresse existe, mais seulement en GET |
+| `GET /prets/3/retour` | 405 | 405 | L'adresse existe, mais seulement en POST |
+| `POST /prets/3/retour` (prêt déjà rendu) | 409 | 409 | Le prêt existe, mais il est déjà rendu : rien n'est modifié |
+| `GET /index.php` | 404 | 404 | Aucune route ne correspond à `/index.php` |
 
 ---
 
