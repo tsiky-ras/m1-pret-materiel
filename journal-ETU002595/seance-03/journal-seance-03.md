@@ -36,7 +36,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 20:30 | 1 | Configuration, connexion unique, `chemin_courant()` et `index.php` | `/equipements/` gardait sa barre finale | Utiliser `rtrim` et appeler `chemin_courant()` dans `index.php` |
-| | 2 | | | |
+| 21:30 | 2 | Routes, routeur `repartir()` et actions provisoires | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -67,6 +67,10 @@ Serveur lancé depuis `seance-03/` avec `php -S localhost:8000 -t public`.
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
 > Réponse :
+
+> 404 et 405 n'indiquent pas le même problème. 404 : l'adresse n'existe pas (/equipements/abc). 405 : l'adresse existe, mais pas avec cette méthode (POST /equipements). On sait ainsi s'il faut corriger l'adresse ou la méthode.
+
+> La conversion en entiers est nécessaire car preg_match renvoie toujours du texte ("3"), alors que les actions attendent un entier (int $id). En le faisant dans le routeur, on l'écrit une seule fois, et toutes les actions reçoivent directement un entier.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
