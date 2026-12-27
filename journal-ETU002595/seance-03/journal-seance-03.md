@@ -37,7 +37,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |---|---|---|---|---|
 | 20:30 | 1 | Configuration, connexion unique, `chemin_courant()` et `index.php` | `/equipements/` gardait sa barre finale | Utiliser `rtrim` et appeler `chemin_courant()` dans `index.php` |
 | 21:30 | 2 | Routes, routeur `repartir()` et actions provisoires | |
-| | 3 | | | |
+| 18:00 | 3 | Migration des pages : actions, gabarits, `layout.php` et `vue()` | `css/` et `js/` inaccessibles, car hors de `public/` | Dossiers déplacés dans `public/` et liens avec `url()` |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -74,7 +74,7 @@ Serveur lancé depuis `seance-03/` avec `php -S localhost:8000 -t public`.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : Un seul fichier PHP est accessible directement : public/index.php. Chaque ancienne page contenait le chargement de db.php, l'appel à connecter() et l'inclusion de l'en-tête et du pied de page. Le choix de la couleur du badge était aussi répété dans la liste et la fiche. Tout cela est maintenant écrit une seule fois, dans index.php, layout.php et classe_etat().
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
