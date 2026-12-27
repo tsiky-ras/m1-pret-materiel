@@ -52,3 +52,10 @@ function erreur(int $code, string $message): never
     vue('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code);
     exit;
 }
+
+// Ajoute une ligne au journal d'accès : date, méthode, chemin, code de réponse
+function journaliser(): void
+{
+    $ligne = date('c') . ' ' . $_SERVER['REQUEST_METHOD'] . ' ' . chemin_courant() . ' ' . http_response_code() . "\n";
+    file_put_contents(LOG_FILE, $ligne, FILE_APPEND | LOCK_EX);
+}

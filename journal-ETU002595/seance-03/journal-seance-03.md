@@ -40,7 +40,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 18:00 | 3 | Migration des pages : actions, gabarits, `layout.php` et `vue()` | `css/` et `js/` inaccessibles, car hors de `public/` | Dossiers déplacés dans `public/` et liens avec `url()` |
 | 18:45 | 4 | Test des neuf requêtes du routeur avec `curl` | Choisir le code pour un prêt déjà rendu | Code 409 : le prêt existe, mais il est déjà rendu |
 | 18:55 | 5 | Base placée dans `public/`, puis remise dans `data/` | La base était téléchargeable (code 200) | Garder la base hors de `public/` (code 404) |
-| | 6 | | | |
+| 19:00 | 6 | Défi C : journal d'accès dans `data/acces.log` | Le code de réponse n'est connu qu'à la fin, et `exit` arrête le script | `register_shutdown_function` |
 
 ### Observations de la partie 1 : adresses visitées
 
@@ -147,10 +147,31 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : C, journal d'accès
+- **Démarche suivie** : une fonction `journaliser()` dans `helpers.php`, enregistrée dans `index.php`, ajoute une ligne par requête dans `data/acces.log`.
+
+| Choix | Justification |
+|---|---|
+| Appel dans `index.php` | Toutes les requêtes de l'application y passent : un seul endroit à modifier |
+| `register_shutdown_function` | Le code de réponse n'est connu qu'à la fin, et la fonction s'exécute même après le `exit` de `erreur()` et `rediriger()` |
+| Enregistrement avant `repartir()` | Après, il ne serait jamais atteint quand une action se termine par `exit` |
+| `http_response_code()` sans argument | Renvoie le code réellement préparé pour la réponse (200, 302, 404, 405, 409) |
+| Chemin sans la requête `?q=...` | On ne garde pas ce que les visiteurs recherchent |
+| `date('c')` | Date, heure et fuseau horaire dans un format standard, facile à trier |
+| `FILE_APPEND` et `LOCK_EX` | Ajoute à la fin sans effacer, et évite que deux requêtes écrivent en même temps |
+| Fichier dans `data/` | Hors de `public/`, donc non téléchargeable : `/data/acces.log` répond 404 |
+| `data/*.log` dans `.gitignore` | Le journal ne doit pas être envoyé sur le dépôt public |
+
 - **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+
+```
+2026-12-27T15:59:09+00:00 GET / 200
+2026-12-27T15:59:09+00:00 GET /equipements/999 404
+2026-12-27T15:59:09+00:00 POST /equipements 405
+2026-12-27T15:59:09+00:00 POST /prets/3/retour 302
+```
+
+- **Limites constatées** : le fichier grossit sans limite ; les fichiers CSS et JavaScript ne sont pas journalisés, car le serveur les envoie sans passer par `index.php` ; l'heure est en UTC (3 heures de moins qu'à Madagascar) ; une erreur PHP fatale est notée 200 tant que `display_errors` est activé.
 
 ---
 
