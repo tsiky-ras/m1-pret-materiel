@@ -179,19 +179,20 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> C'est un seul fichier, public/index.php, qui reçoit toutes les requêtes. En séance 2, chaque page était un fichier séparé, qui répétait la connexion, l'en-tête et le pied de page.
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Pour que le navigateur n'ait accès qu'à index.php, au CSS et au JavaScript. Le code, la configuration et la base restent inaccessibles par une adresse, mais PHP peut toujours les lire.
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> Il contient l'adresse demandée, avec la requête : /equipements/3?q=cam. On isole le chemin avec parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), qui donne /equipements/3.
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> 404 : la page ou l'élément demandé n'existe pas.
+>405 : l'adresse existe, mais pas avec la méthode.
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
@@ -199,7 +200,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> Le SQL est dans les actions : une même fonction lit le formulaire, valide, interroge la base et choisit la page. C'est long et difficile à tester.
+> Les fonctions sont globales : deux fonctions ne peuvent pas avoir le même nom, et actions.php grossit à chaque nouvelle page.
 
 ---
 
