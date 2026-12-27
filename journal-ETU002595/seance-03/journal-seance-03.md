@@ -38,8 +38,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 20:30 | 1 | Configuration, connexion unique, `chemin_courant()` et `index.php` | `/equipements/` gardait sa barre finale | Utiliser `rtrim` et appeler `chemin_courant()` dans `index.php` |
 | 21:30 | 2 | Routes, routeur `repartir()` et actions provisoires | |
 | 18:00 | 3 | Migration des pages : actions, gabarits, `layout.php` et `vue()` | `css/` et `js/` inaccessibles, car hors de `public/` | Dossiers déplacés dans `public/` et liens avec `url()` |
-| 18 : 45 | 4 | Test des neuf requêtes du routeur avec `curl` | Choisir le code pour un prêt déjà rendu | Code 409 : le prêt existe, mais il est déjà rendu |
-| | 5 | | | |
+| 18:45 | 4 | Test des neuf requêtes du routeur avec `curl` | Choisir le code pour un prêt déjà rendu | Code 409 : le prêt existe, mais il est déjà rendu |
+| 18:55 | 5 | Base placée dans `public/`, puis remise dans `data/` | La base était téléchargeable (code 200) | Garder la base hors de `public/` (code 404) |
 | | 6 | | | |
 
 ### Observations de la partie 1 : adresses visitées
@@ -78,7 +78,7 @@ Serveur lancé depuis `seance-03/` avec `php -S localhost:8000 -t public`.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Les fichiers de configuration, les mots de passe et les bases de données doivent rester hors de `public/`. Dans `public/`, on ne met que `index.php`, le CSS et le JavaScript.
 
 ---
 
@@ -100,10 +100,10 @@ Serveur lancé depuis `seance-03/` avec `php -S localhost:8000 -t public`.
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : `http://localhost:8000/pret-materiel.sqlite` (nom de ma base) : code 200, le fichier complet est téléchargé.
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : 404 pour les trois adresses (base testée : `/data/pret-materiel.sqlite`).
+- **Explication du risque** : n'importe qui peut télécharger la base et lire les noms et les e-mails des emprunteurs, sans passer par l'application.
+- **Règle d'architecture retenue** : `public/` ne contient que ce que le navigateur doit recevoir.
 
 ---
 
