@@ -1,6 +1,5 @@
 <?php
-const DB_FILE = __DIR__ . '/../data/pret-materiel.sqlite';
-
+// Ouvre la connexion au premier appel, puis renvoie toujours la même
 function connecter(): PDO
 {
     static $pdo = null;
@@ -13,10 +12,4 @@ function connecter(): PDO
     }
 
     return $pdo;
-}
-
-// Échappe un texte avant affichage dans une page HTML
-function e(?string $texte): string
-{
-    return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
 }
