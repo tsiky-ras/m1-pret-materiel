@@ -66,6 +66,10 @@ verifier(
     Pret::valider(['date_retour' => '2027-01-12'] + $valeurs) === ['La durée maximale du prêt est de 14 jours.'],
     'valider() refuse un prêt de 15 jours'
 );
+// Le prêt 3 (Hery) n'est pas rendu, son retour est prévu le 2026-12-20
+verifier(Pret::enRetard('2026-12-20') === [], 'enRetard() ne compte pas un prêt à rendre le jour même');
+verifier(array_column(Pret::enRetard('2026-12-21'), 'id') === [3], 'enRetard() trouve le prêt non rendu et dépassé, pas les prêts rendus');
+
 // 6. Prêt puis retour
 Pret::enregistrer($valeurs);
 $id = (int) Database::connexion()->lastInsertId();
