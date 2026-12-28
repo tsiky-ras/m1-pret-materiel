@@ -45,7 +45,7 @@ La liste des trois limites (section 9 du journal 3) n'a pas été remplie. La co
 | 10:45 | 2 | Chargeur automatique `autoload.php`, test avec `essai.php` | `init.php` chargeait encore les fichiers de `src/`, absents en séance 4 | Charger `config.php` et `autoload.php`, puis utiliser `Database::connexion()` |
 | 11:30 | 3 | Création des classes `Request`, `Controller` et `Router`, puis les trois contrôleurs et le modèle `Pret`. ||
 | 13:00 | 4 | Écriture de `tests/modeles.php` : 11 vérifications des modèles sur une base temporaire | `DB_FILE` était défini deux fois : dans le test et dans `config.php` | Dans `config.php`, définir `DB_FILE` seulement s'il n'existe pas encore |
-| | 5 | | | |
+| 18:00 | 5 | Ajout de la règle des 14 jours dans `Pret::valider()` et de deux tests (14 et 15 jours) | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -73,7 +73,7 @@ La liste des trois limites (section 9 du journal 3) n'a pas été remplie. La co
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : Un seul fichier : Pret.php. En séance 2, il fallait aussi modifier un seul fichier, formulaire.php, mais la validation y est mélangée avec le SQL et le HTML. En séance 4, c'est plus facile : on sait tout de suite où changer, et on peut tester la règle sans navigateur.
 
 ---
 
@@ -81,7 +81,7 @@ La liste des trois limites (section 9 du journal 3) n'a pas été remplie. La co
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | 11 écrites, 11 réussies | Oui |
+| Nombre de vérifications écrites et nombre réussies | 13 écrites, 13 réussies | Oui |
 | `grep -rn "Database" app/Controllers app/Views` | Aucune ligne trouvée | Oui |
 | `grep -rnE "echo|<html|<div" app/Models` | Aucune ligne trouvée | Oui |
 | `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | Aucune ligne trouvée (motif écrit entre guillemets simples) | Oui |
@@ -91,9 +91,9 @@ La liste des trois limites (section 9 du journal 3) n'a pas été remplie. La co
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : la règle est dans `Pret::valider()`, donc un seul fichier de l'application modifié, `app/Models/Pret.php`. J'ai aussi ajouté deux tests dans `tests/modeles.php`.
+- **Même modification dans la séance 2 : fichiers concernés** : un seul aussi, `formulaire.php`, mais il contient en même temps la validation, le SQL et le HTML.
+- **Conclusion sur la séparation des responsabilités** : le nombre de fichiers est le même, mais en séance 4 on sait tout de suite où changer, on ne touche ni au contrôleur ni à la vue, et on peut tester la règle sans navigateur.
 
 ---
 
