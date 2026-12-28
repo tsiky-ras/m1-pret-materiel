@@ -44,7 +44,7 @@ La liste des trois limites (section 9 du journal 3) n'a pas été remplie. La co
 | 10:10 | 1 | Structure des dossiers et classe `Database`, création des méthodes dans Equipements | |
 | 10:45 | 2 | Chargeur automatique `autoload.php`, test avec `essai.php` | `init.php` chargeait encore les fichiers de `src/`, absents en séance 4 | Charger `config.php` et `autoload.php`, puis utiliser `Database::connexion()` |
 | 11:30 | 3 | Création des classes `Request`, `Controller` et `Router`, puis les trois contrôleurs et le modèle `Pret`. ||
-| | 4 | | | |
+| 13:00 | 4 | Écriture de `tests/modeles.php` : 11 vérifications des modèles sur une base temporaire | `DB_FILE` était défini deux fois : dans le test et dans `config.php` | Dans `config.php`, définir `DB_FILE` seulement s'il n'existe pas encore |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -68,7 +68,8 @@ La liste des trois limites (section 9 du journal 3) n'a pas été remplie. La co
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : Les contrôleurs, le routeur, les vues et le JavaScript.
+> Les contrôleurs et le routeur ont besoin d'une vraie requête HTTP, et `rediriger()` et `erreur()` arrêtent le script avec `exit`. Les vues et le JavaScript se vérifient dans un navigateur.
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -80,11 +81,11 @@ La liste des trois limites (section 9 du journal 3) n'a pas été remplie. La co
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | 11 écrites, 11 réussies | Oui |
+| `grep -rn "Database" app/Controllers app/Views` | Aucune ligne trouvée | Oui |
+| `grep -rnE "echo|<html|<div" app/Models` | Aucune ligne trouvée | Oui |
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | Aucune ligne trouvée (motif écrit entre guillemets simples) | Oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | Mêmes codes qu'en séance 3 : 200, 302, 404, 405, et 409 pour un prêt déjà rendu | Oui |
 
 ---
 
