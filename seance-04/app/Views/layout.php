@@ -1,6 +1,7 @@
 <?php
 $sur_equipements = str_starts_with(chemin_courant(), '/equipements');
-$sur_prets = str_starts_with(chemin_courant(), '/prets');
+$sur_retards = chemin_courant() === '/prets/retards';
+$sur_prets = str_starts_with(chemin_courant(), '/prets') && !$sur_retards;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -26,6 +27,9 @@ $sur_prets = str_starts_with(chemin_courant(), '/prets');
             </li>
             <li class="nav-item">
               <a class="nav-link <?= $sur_prets ? 'active' : '' ?>" <?= $sur_prets ? 'aria-current="page"' : '' ?> href="<?= url('/prets/nouveau') ?>">Nouveau prêt</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link <?= $sur_retards ? 'active' : '' ?>" <?= $sur_retards ? 'aria-current="page"' : '' ?> href="<?= url('/prets/retards') ?>">Retards</a>
             </li>
           </ul>
           <button id="btn-theme" type="button" class="btn btn-outline-secondary btn-sm ms-lg-3">Mode sombre</button>

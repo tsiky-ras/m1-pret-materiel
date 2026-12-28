@@ -46,7 +46,7 @@ La liste des trois limites (section 9 du journal 3) n'a pas été remplie. La co
 | 11:30 | 3 | Création des classes `Request`, `Controller` et `Router`, puis les trois contrôleurs et le modèle `Pret`. ||
 | 13:00 | 4 | Écriture de `tests/modeles.php` : 11 vérifications des modèles sur une base temporaire | `DB_FILE` était défini deux fois : dans le test et dans `config.php` | Dans `config.php`, définir `DB_FILE` seulement s'il n'existe pas encore |
 | 18:00 | 5 | Ajout de la règle des 14 jours dans `Pret::valider()` et de deux tests (14 et 15 jours) | | |
-| | 6 | | | |
+| 19:00 | 6 | Ajout de `Pret::enRetard()`, de la page `/prets/retards` et de deux tests | | |
 
 ### Questions posées par le TP
 
@@ -137,10 +137,14 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : page des prêts en retard, `/prets/retards`
 - **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-04/captures/`) :
-- **Limites constatées** :
+  1. Modèle : `Pret::enRetard()` cherche les prêts non rendus dont la date de retour prévue est dépassée.
+  2. Contrôleur : `PretController::retards()` appelle le modèle et choisit la vue.
+  3. Route `GET /prets/retards`, vue `retards.php` et lien « Retards » dans le menu.
+  4. Deux tests dans `tests/modeles.php` : le jour même (pas en retard) et le lendemain (en retard).
+- **Résultat** (captures dans `journal/seance-04/captures/`) : la page affiche le prêt de Hery (PC-014, retour prévu le 2026-12-20). Après son retour, elle affiche « Aucun prêt en retard. ». Les 15 vérifications réussissent.
+- **Limites constatées** : le nombre de jours de retard n'est pas affiché ; la date du jour est en UTC, donc un retard apparaît 3 heures plus tard à Madagascar ; il n'y a pas de connexion, donc n'importe qui peut voir les e-mails des emprunteurs.
 
 ---
 
@@ -148,51 +152,54 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> Le modèle contient les données et les règles de gestion : il lit et modifie la base, et vérifie les valeurs. La vue affiche dans une page les données reçues du contrôleur. Le contrôleur fait le lien : il reçoit la requête, appelle le modèle, puis choisit la vue à afficher.
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> La vue ne doit pas appeler le modèle ni la base directement : elle affiche seulement les données que le contrôleur lui donne.
+> Le modèle ne doit pas contenir de HTML.
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> Le chargeur automatique sert à charger le fichier d'une classe quand on l'utilise pour la première fois, sans écrire de require pour chaque classe.
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> On test un modèle sans passer par le navigateur pour s'assurer que les fonctions marchent avant de les appeler dans le controleur.C'est plus rapide, et si un test échoue, on sait que l'erreur vient du modèle.
+
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> Une méthode static peut être appelée sans créer d'objet, avec le nom de la classe. Une méthode d'instance doit être appelée sur un objet créé avec new.
+> static : Pret::trouver($id), dans PretController::retour().> Instance : $routeur->repartir(new Request()), dans public/index.php. L'objet $routeur est créé juste avant avec new Router(...);
 
 **6. Deux limites de ce MVC fait maison**
-
-> 
+> Le routeur, le chargeur et la validation sont écrits à la main, donc c'est à nous de les corriger et de les maintenir.
+>Il faut penser à écrire e() dans chaque vue pour protéger l'affichage, et un seul oubli crée une faille de sécurité.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : le trajet contrôleur - modèle - vue
 - **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : app/Core/Router.php, ligne 26 : $controleur->$action(...array_map('intval', $trouve));
+- **Part du travail assistée par l'IA** (estimation en %) : 40 %
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
+  1. Le chargeur automatique (`app/autoload.php`)
+  2. Le routeur (`app/Core/Router.php`)
+  3. La validation du formulaire (`Pret::valider()`)
 - **Question à poser en début de séance 5** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☑ | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☑ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☑ | ☐ |
+| Écrire un test automatisé simple | ☐ | ☑ | ☐ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☑ | ☐ | ☐ |
 
 ---
 
