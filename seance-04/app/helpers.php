@@ -35,31 +35,6 @@ function classe_etat(string $etat): string
     };
 }
 
-// Exécute un gabarit, capture son affichage et l'insère dans layout.php
-function vue(string $gabarit, array $donnees = [], string $titre = ''): void
-{
-    extract($donnees, EXTR_SKIP);
-
-    ob_start();
-    require __DIR__ . '/../templates/' . $gabarit . '.php';
-    $contenu = ob_get_clean();
-
-    require __DIR__ . '/../templates/layout.php';
-}
-
-function rediriger(string $chemin): never
-{
-    header('Location: ' . url($chemin));
-    exit;
-}
-
-function erreur(int $code, string $message): never
-{
-    http_response_code($code);
-    vue('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code);
-    exit;
-}
-
 // Ajoute une ligne au journal d'accès : date, méthode, chemin, code de réponse
 function journaliser(): void
 {

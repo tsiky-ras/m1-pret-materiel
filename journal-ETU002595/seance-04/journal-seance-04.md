@@ -43,7 +43,7 @@ La liste des trois limites (section 9 du journal 3) n'a pas été remplie. La co
 |---|---|---|---|---|
 | 10:10 | 1 | Structure des dossiers et classe `Database`, création des méthodes dans Equipements | |
 | 10:45 | 2 | Chargeur automatique `autoload.php`, test avec `essai.php` | `init.php` chargeait encore les fichiers de `src/`, absents en séance 4 | Charger `config.php` et `autoload.php`, puis utiliser `Database::connexion()` |
-| | 3 | | | |
+| 11:30 | 3 | Création des classes `Request`, `Controller` et `Router`, puis les trois contrôleurs et le modèle `Pret`. ||
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -63,7 +63,8 @@ La liste des trois limites (section 9 du journal 3) n'a pas été remplie. La co
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : erreur() est publique pour qu'on puisse l'appeler depuis l'extérieur de la classe.
+> La validation dans le modèle permet de ne pas dupliquer les règles : s'il y a une modification, on ne modifie qu'un seul fichier.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
