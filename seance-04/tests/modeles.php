@@ -58,7 +58,14 @@ verifier(
     Pret::valider(['equipement' => 2] + $valeurs) === ["Cet équipement n'est pas disponible."],
     'valider() refuse un équipement déjà prêté'
 );
-
+verifier(
+    Pret::valider(['date_retour' => '2027-01-11'] + $valeurs) === [],
+    'valider() accepte un prêt de 14 jours'
+);
+verifier(
+    Pret::valider(['date_retour' => '2027-01-12'] + $valeurs) === ['La durée maximale du prêt est de 14 jours.'],
+    'valider() refuse un prêt de 15 jours'
+);
 // 6. Prêt puis retour
 Pret::enregistrer($valeurs);
 $id = (int) Database::connexion()->lastInsertId();

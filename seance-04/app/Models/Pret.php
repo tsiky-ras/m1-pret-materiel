@@ -6,6 +6,7 @@ use PDOException;
 
 class Pret
 {
+    private const DURATION_MAX = 14;
     public static function trouver(int $id): array|false
     {
         $stmt = Database::connexion()->prepare('SELECT * FROM prets WHERE id = ?');
@@ -34,6 +35,8 @@ class Pret
             $erreurs[] = 'Les deux dates sont obligatoires.';
         } elseif ($valeurs['date_retour'] < $valeurs['date_sortie']) {
             $erreurs[] = 'Le retour prévu ne peut pas être avant la sortie.';
+        } elseif (strtotime($valeurs['date_retour']) - strtotime($valeurs['date_sortie']) > self::DURATION_MAX * 24 * 60 * 60) {
+            $erreurs[] = 'La durée maximale du prêt est de ' . self::DURATION_MAX . ' jours.';
         }
         if (!Equipement::estDisponible($valeurs['equipement'])) {
             $erreurs[] = "Cet équipement n'est pas disponible.";
