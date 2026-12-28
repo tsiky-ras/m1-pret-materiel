@@ -42,7 +42,7 @@ La liste des trois limites (section 9 du journal 3) n'a pas été remplie. La co
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 10:10 | 1 | Structure des dossiers et classe `Database`, création des méthodes dans Equipements | |
-| | 2 | | | |
+| 10:45 | 2 | Chargeur automatique `autoload.php`, test avec `essai.php` | `init.php` chargeait encore les fichiers de `src/`, absents en séance 4 | Charger `config.php` et `autoload.php`, puis utiliser `Database::connexion()` |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -58,7 +58,8 @@ La liste des trois limites (section 9 du journal 3) n'a pas été remplie. La co
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : PHP appelle le chargeur quand on utilise une classe qui n'est pas encore chargée.
+> Si le nom du fichier ne correspond pas à celui de la classe, le chargeur ne trouve pas le fichier et PHP s'arrête avec l'erreur `Class "..." not found`.
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
