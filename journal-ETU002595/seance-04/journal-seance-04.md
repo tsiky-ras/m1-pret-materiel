@@ -41,7 +41,7 @@ La liste des trois limites (section 9 du journal 3) n'a pas été remplie. La co
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 10:10 | 1 | Structure des dossiers et classe `Database`, création des méthodes dans Equipements | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -52,7 +52,9 @@ La liste des trois limites (section 9 du journal 3) n'a pas été remplie. La co
 
 **Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
 
-> Réponse :
+> Réponse : static devant une méthode signifie qu'on n'a pas besoin de créer un nouvel objet pour appeler la fonction.On l'appelle directement avec le nom de la classe à laquelle elle appartient.
+> La connexion est conservée dans une propriété statique afin de l'ouvrir une seule fois par requête HTTP et de la réutiliser dans tous les modèles. Sans cela, chaque appel à Database::connexion() ouvrirait une nouvelle connexion.
+>self:: désigne la classe et this l'objet. self:: désigne la classe elle-même : on l'utilise pour les propriétés et méthodes statiques, par exemple self::$pdo. $this-> désigne l'objet courant : on l'utilise pour ses propriétés et méthodes d'instance, par exemple $this->nom.
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
