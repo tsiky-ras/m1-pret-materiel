@@ -40,8 +40,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 20:45 | 2 | Démarrage avec `Flight::start()`, trois routes Flight, suppression de `Router`, `Request` et `Controller`, contrôleurs en classes simples | Erreur 500 : `detail(int $id)` recevait du texte | Déclarer `string $id` et convertir avec `(int) $id` |
 | 21:15 | 3 | Fonctions d'aide `afficher()` et `erreur()`, migration des trois contrôleurs, routes des prêts, page 404 avec `Flight::map('notFound')`, redirections avec `Flight::redirect()` (303, contre 302 en séance 4) | | |
 | | 4 | Tableau de comparaison entre le code de la séance 4 et Flight, puis conclusion | | |
-| | 5 | Lecture de `Route.php`, `Router.php` et `Engine.php`, tests avec `curl -i` du 405 et de la redirection | | |
-| | 6 | | | |
+| 21:45 | 5 | Lecture de `Route.php`, `Router.php` et `Engine.php`, tests avec `curl -i` du 405 et de la redirection | | |
+| 21:50 | 6 | Défi A : création de `ApiController`, routes `GET /api/equipements` et `GET /api/equipements/@id`, erreur 404 en JSON | | |
 
 ### Questions posées par le TP
 
@@ -147,10 +147,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : Créer le fichier contrôleur ApiController.php. Demander à IA la fonction dans Flight pour convertir des données en tableau json.
 - **Résultat** (captures dans `journal/seance-05/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : L'API permet seulement de lire les équipements, pas d'enregistrer un prêt. La recherche ne marche pas : `/api/equipements?q=ordi` renvoie toute la liste. `/api/equipements/2abc` renvoie l'équipement 2, car `(int) "2abc"` donne 2. Une adresse inconnue comme `/api/inconnu` renvoie une page HTML et pas du JSON.
 
 ---
 
@@ -158,27 +158,27 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Apport de Composer à un projet PHP**
 
-> 
+> Composer installe les bibliothèques dont le projet a besoin, comme Flight, avec leurs dépendances. Il charge aussi les classes automatiquement : je n'ai plus besoin de mon fichier `app/autoload.php`.
 
 **2. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
 
-> 
+> On versionne `composer.lock` pour que tout le monde puisse installer les mêmes versions. On ne versionne pas `vendor/`, car `composer install` peut le recréer et ce n'est pas du code que j'ai écrit.
 
 **3. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
 
-> 
+> Dans `routes.php`, je déclare une route avec une adresse, une classe et une méthode. Quand `Flight::start()` est appelé, Flight cherche la route qui correspond à la requête. Ensuite, il crée lui-même le contrôleur et appelle la méthode avec les paramètres de l'URL.
 
 **4. Un comportement de Flight qui a différé de votre routeur de la séance 4**
 
-> 
+> Après l'enregistrement d'un prêt, Flight redirige avec le code 303, alors que mon routeur utilisait le code 302.
 
 **5. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
 
-> 
+> Les modèles, avec les requêtes SQL, et la validation du formulaire, par exemple la règle des 14 jours maximum pour un prêt.
 
 **6. Une raison d'utiliser un micro-framework et une raison de s'en passer**
 
-> 
+> Un micro-framework évite de réécrire le code de base, comme le routeur. Par contre, on dépend de ses choix et il faut apprendre comment il fonctionne : pour une toute petite application, on peut s'en passer.
 
 ---
 
@@ -189,8 +189,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
 - **Part du travail assistée par l'IA** (estimation en %) :
 - **Résultat de l'installation de Docker (pour la séance 6)** :
-  1.
-  2.
+  1. `docker --version` : Docker version 29.4.1, build 055a478
+  2. `docker compose version` : Docker Compose version v5.1.3
   3.
 - **Question à poser en début de séance 6** :
 
@@ -198,7 +198,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
+| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☑ | ☐ | ☐ |
 | Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
 | Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
 | Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
