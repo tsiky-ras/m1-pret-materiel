@@ -39,7 +39,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 20:20 | 1 | Installation de Flight 3.19.6 avec Composer, association de `App\` au dossier `app/` dans `composer.json`, `composer dump-autoload`, remplacement de `app/autoload.php` par `vendor/autoload.php` | | |
 | 20:45 | 2 | Démarrage avec `Flight::start()`, trois routes Flight, suppression de `Router`, `Request` et `Controller`, contrôleurs en classes simples | Erreur 500 : `detail(int $id)` recevait du texte | Déclarer `string $id` et convertir avec `(int) $id` |
 | 21:15 | 3 | Fonctions d'aide `afficher()` et `erreur()`, migration des trois contrôleurs, routes des prêts, page 404 avec `Flight::map('notFound')`, redirections avec `Flight::redirect()` (303, contre 302 en séance 4) | | |
-| | 4 | | | |
+| | 4 | Tableau de comparaison entre le code de la séance 4 et Flight, puis conclusion | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -62,7 +62,20 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+| Fonction | Séance 4 (code écrit par moi) | Séance 5 (Flight) | Lignes supprimées (estimation) |
+|---|---|---|---|
+| Lecture de la méthode et du chemin | `Request::methode()` et `Request::chemin()` | Lus par Flight, `Flight::request()->url` pour le menu | 9 |
+| Correspondance des routes | `Router::repartir()` : boucle et `preg_match` | `Flight::route()` | 25 |
+| Paramètres d'URL | `(\d+)`, puis `intval` dans le routeur | `@id:\d+`, puis `(int) $id` dans le contrôleur | 2 |
+| Lecture de GET et POST | `Request::get()` et `Request::post()` | `Flight::request()->query` et `->data` | 9 |
+| Rendu des vues | `Controller::vue()` : `extract`, `ob_start`, `require` | `Flight::render()`, appelé par `afficher()` | 10 (5 réécrites) |
+| Réponses 404 et 405 | Fin de `Router::repartir()` | `Flight::map('notFound')` pour la 404, 405 automatique | 5 (3 réécrites) |
+| Redirection | `Controller::rediriger()` : `header` et `exit`, code 302 | `Flight::redirect()`, code 303 | 5 |
+| Chargement des classes | `app/autoload.php` | `vendor/autoload.php`, généré par Composer et non par Flight | 12 |
+| **Total** | | | **environ 77** |
+
+> Réponse : Avec Flight, je n'ai plus besoin d'écrire le code qui lit la requête, trouve la bonne route, récupère les paramètres de l'URL, affiche les vues, gère les erreurs 404 et 405 et fait les redirections. Le chargement des classes est fait par Composer. J'ai pu supprimer environ 77 lignes.
+> Par contre, je dois toujours écrire tout ce qui concerne le prêt de matériel : les modèles avec le SQL, la validation du formulaire, les règles comme la durée maximale de 14 jours, et les gabarits. Je n'ai pas eu à modifier les modèles, car ils ne dépendent pas du routeur.
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
