@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU002595 |
 | **Nom et prénom** | RASAMOELINA Tsiky Nomena |
 | **Date** | 29/12/26 |
-| **Durée réelle** | 3h |
+| **Durée réelle** | |
 | **Dépôt public** | https://github.com/tsiky-ras/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal-ETU002595/seance-05/journal-seance-05.md` |
 | **Dernier commit** |  |
@@ -37,7 +37,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 20:20 | 1 | Installation de Flight 3.19.6 avec Composer, association de `App\` au dossier `app/` dans `composer.json`, `composer dump-autoload`, remplacement de `app/autoload.php` par `vendor/autoload.php` | | |
-| | 2 | | | |
+| 20:45 | 2 | Démarrage avec `Flight::start()`, trois routes Flight, suppression de `Router`, `Request` et `Controller`, contrôleurs en classes simples | Erreur 500 : `detail(int $id)` recevait du texte | Déclarer `string $id` et convertir avec `(int) $id` |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -54,7 +54,11 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : C'est Flight qui crée l'objet contrôleur. Dans `routes.php`, on donne seulement le nom de la classe et celui de la méthode.
+> Si la méthode déclare `int $id`, `GET /equipements/2` renvoie une erreur 500 avec ce message :
+> `App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given, called in .../vendor/flightphp/core/flight/core/Dispatcher.php on line 344`
+> Explication : l'identifiant est extrait de l'URL, donc Flight le transmet sous forme de texte (`"2"`). D'habitude, PHP convertit `"2"` en `2`, mais `Dispatcher.php` commence par `declare(strict_types=1)`. Comme c'est ce fichier qui appelle la méthode, PHP refuse la conversion et lance une `TypeError`. Le motif `\d+` vérifie que la valeur ne contient que des chiffres, mais ne change pas son type.
+> Correction : déclarer `string $id` et convertir dans la méthode avec `(int) $id`. Le routeur de la séance 4 n'avait pas ce problème, car il convertissait les paramètres avec `intval`.
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
