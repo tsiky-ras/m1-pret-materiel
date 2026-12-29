@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Numéro ETU** | ETU002595 |
-| **Nom et prénom** |  |
+| **Nom et prénom** | RASAMOELINA Tsiky Nomena |
 | **Date** | 28/12/26 |
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/tsiky-ras/m1-pret-materiel.git |
