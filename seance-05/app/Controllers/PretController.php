@@ -21,7 +21,7 @@ class PretController
 
     public function retards(): void
     {
-        vue('retards', ['prets' => Pret::enRetard()], 'Prêts en retard');
+        afficher('retards', ['prets' => Pret::enRetard()], 'Prêts en retard');
     }
 
     public function enregistrer(): void
@@ -42,7 +42,7 @@ class PretController
         }
 
         Pret::enregistrer($valeurs);
-        rediriger('/equipements/' . $valeurs['equipement']);
+        Flight::redirect(url('/equipements/' . $valeurs['equipement'])); 
     }
 
     public function retour(string $id): void
@@ -65,12 +65,12 @@ class PretController
         }
 
         Pret::rendre($id, $date);
-        rediriger('/equipements/' . $pret['equipement_id']);
+        Flight::redirect(url('/equipements/' . $pret['equipement_id']));      // retour()
     }
 
     private function afficherFormulaire(array $saisie, array $erreurs): void
     {
-        vue('formulaire', [
+        afficher('formulaire', [
             'saisie'      => $saisie,
             'erreurs'     => $erreurs,
             'equipements' => Equipement::disponible(),

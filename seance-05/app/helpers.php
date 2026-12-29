@@ -2,7 +2,7 @@
 // Chemin demandé, sans la requête (?q=...) ni la barre finale
 function chemin_courant(): string
 {
-    $chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
+    $chemin = parse_url(Flight::request()->url, PHP_URL_PATH) ?: '/';
     return $chemin === '/' ? '/' : rtrim($chemin, '/');
 }
 
@@ -42,30 +42,18 @@ function journaliser(): void
     file_put_contents(LOG_FILE, $ligne, FILE_APPEND | LOCK_EX);
 }
 
-// Construit une page complète : le gabarit, puis la mise en page autour
-function page(string $gabarit, array $donnees = [], string $titre = ''): string
-{
-    $contenu = Flight::view()->fetch($gabarit, $donnees);
-    return Flight::view()->fetch('layout', ['contenu' => $contenu, 'titre' => $titre]);
-}
-
-// Affiche une page
-function vue(string $gabarit, array $donnees = [], string $titre = ''): void
-{
-    echo page($gabarit, $donnees, $titre);
-}
-
 // Affiche une page d'erreur avec son code HTTP, puis arrête le script
 function erreur(int $code, string $message): never
 {
-    Flight::halt($code, page('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code));
-    exit;
+    Flight::response()->status($code);
+    afficher('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code);
+    Flight::stop();  
+    exit;            
 }
 
-// Redirige vers une adresse de l'application, puis arrête le script
-function rediriger(string $chemin): never
+
+function afficher(string $gabarit, array $donnees = [], string $titre = ''): void
 {
-    Flight::redirect(url($chemin));
-    Flight::stop();
-    exit;
+    Flight::render($gabarit, $donnees, 'contenu');   // stocké dans $contenu, pas affiché
+    Flight::render('layout', ['titre' => $titre]);   // affiche la page complète
 }
