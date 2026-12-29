@@ -7,7 +7,7 @@
 | **Date** | 22/12/26 |
 | **Durée réelle** |  |
 | **Dépôt public** |https://github.com/tsiky-ras/m1-pret-materiel.git|
-| **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
+| **Chemin de ce journal** | `journal-ETU002595/seance-02/journal-seance-02.md` |
 | **Dernier commit** | 4dc897b |
 | **Système et version de PHP** | macOS, PHP 8.6.1  |
 
