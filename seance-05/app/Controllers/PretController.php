@@ -3,16 +3,16 @@ namespace App\Controllers;
 
 use App\Models\Equipement;
 use App\Models\Pret;
-use App\Core\Controller;
+use Flight;
 
-class PretController extends Controller
+class PretController
 {
     public function formulaire(): void
     {
         $this->afficherFormulaire([
             'emprunteur'  => '',
             'email'       => '',
-            'equipement'  => (int) $this->request->get('equipement'),
+            'equipement'  => (int) Flight::request()->query->equipement,
             'date_sortie' => '',
             'date_retour' => '',
             'remarques'   => '',
@@ -21,18 +21,18 @@ class PretController extends Controller
 
     public function retards(): void
     {
-        $this->vue('retards', ['prets' => Pret::enRetard()], 'Prêts en retard');
+        vue('retards', ['prets' => Pret::enRetard()], 'Prêts en retard');
     }
 
     public function enregistrer(): void
     {
         $valeurs = [
-            'emprunteur'  => $this->request->post('emprunteur'),
-            'email'       => $this->request->post('email'),
-            'equipement'  => (int) $this->request->post('equipement'),
-            'date_sortie' => $this->request->post('date_sortie'),
-            'date_retour' => $this->request->post('date_retour'),
-            'remarques'   => $this->request->post('remarques'),
+            'emprunteur'  => trim((string) (Flight::request()->data->emprunteur ?? '')),
+            'email'       => trim((string) (Flight::request()->data->email ?? '')),
+            'equipement'  => (int) trim((string) (Flight::request()->data->equipement ?? '')),
+            'date_sortie' => trim((string) (Flight::request()->data->date_sortie ?? '')),
+            'date_retour' => trim((string) (Flight::request()->data->date_retour ?? '')),
+            'remarques'   => trim((string) (Flight::request()->data->remarques ?? '')),
         ];
 
         $erreurs = Pret::valider($valeurs);
@@ -42,34 +42,35 @@ class PretController extends Controller
         }
 
         Pret::enregistrer($valeurs);
-        $this->rediriger('/equipements/' . $valeurs['equipement']);
+        rediriger('/equipements/' . $valeurs['equipement']);
     }
 
-    public function retour(int $id): void
+    public function retour(string $id): void
     {
+        $id = (int) $id;
         $pret = Pret::trouver($id);
         if ($pret === false) {
-            $this->erreur(404, 'Prêt introuvable.');
+            erreur(404, 'Prêt introuvable.');
         }
         if ($pret['date_retour_effective'] !== null) {
-            $this->erreur(409, 'Ce prêt est déjà rendu.');
+            erreur(409, 'Ce prêt est déjà rendu.');
         }
 
-        $date = $this->request->post('date_retour');
+        $date = trim((string) (Flight::request()->data->date_retour ?? ''));
         $erreurs = Pret::validerRetour($pret, $date);
         if (count($erreurs) > 0) {
-            $fiche = new EquipementController($this->request);
+            $fiche = new EquipementController();
             $fiche->afficherFiche($pret['equipement_id'], $date, $erreurs);
             return;        
         }
 
         Pret::rendre($id, $date);
-        $this->rediriger('/equipements/' . $pret['equipement_id']);
+        rediriger('/equipements/' . $pret['equipement_id']);
     }
 
     private function afficherFormulaire(array $saisie, array $erreurs): void
     {
-        $this->vue('formulaire', [
+        vue('formulaire', [
             'saisie'      => $saisie,
             'erreurs'     => $erreurs,
             'equipements' => Equipement::disponible(),
