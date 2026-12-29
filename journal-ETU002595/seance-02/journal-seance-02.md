@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU002595 |
 | **Nom et prénom** | RASAMOELINA Tsiky Nomena |
 | **Date** | 22/12/26 |
-| **Durée réelle** |  |
+| **Durée réelle** | 3h |
 | **Dépôt public** |https://github.com/tsiky-ras/m1-pret-materiel.git|
 | **Chemin de ce journal** | `journal-ETU002595/seance-02/journal-seance-02.md` |
 | **Dernier commit** | 4dc897b |
