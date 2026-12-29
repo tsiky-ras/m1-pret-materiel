@@ -5,7 +5,7 @@ class AccueilController
 {
     public function index(): void
     {
-        vue('accueil', [], 'Accueil');
+        afficher('accueil', [], 'Accueil');
     }
 }
 ?>

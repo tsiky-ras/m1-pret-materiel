@@ -10,7 +10,7 @@ class EquipementController
     public function liste(): void
     {
         $recherche = trim((string) (Flight::request()->query->q ?? ''));
-        vue('liste', ['q' => $recherche, 'equipements' => Equipement::tous($recherche)], 'Équipements');
+        afficher('liste', ['q' => $recherche, 'equipements' => Equipement::tous($recherche)], 'Équipements');
     }
 
     public function detail(string $id): void
@@ -34,7 +34,7 @@ class EquipementController
             }
         }
 
-        vue('detail', [
+        afficher('detail', [
             'equipement'    => $equipement,
             'prets'         => $prets,
             'pret_en_cours' => $pret_en_cours,

@@ -38,7 +38,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |---|---|---|---|---|
 | 20:20 | 1 | Installation de Flight 3.19.6 avec Composer, association de `App\` au dossier `app/` dans `composer.json`, `composer dump-autoload`, remplacement de `app/autoload.php` par `vendor/autoload.php` | | |
 | 20:45 | 2 | Démarrage avec `Flight::start()`, trois routes Flight, suppression de `Router`, `Request` et `Controller`, contrôleurs en classes simples | Erreur 500 : `detail(int $id)` recevait du texte | Déclarer `string $id` et convertir avec `(int) $id` |
-| | 3 | | | |
+| 21:15 | 3 | Fonctions d'aide `afficher()` et `erreur()`, migration des trois contrôleurs, routes des prêts, page 404 avec `Flight::map('notFound')`, redirections avec `Flight::redirect()` (303, contre 302 en séance 4) | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -74,14 +74,14 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| `GET /` | 200, page d'accueil | Oui |
+| `GET /equipements/2` | 200, fiche de l'ordinateur portable PC-014 | Oui |
+| `GET /equipements/abc` | 404, « Page introuvable. » | Oui |
+| `GET /equipements/999` | 404, « Équipement introuvable. » | Oui |
+| `POST /prets/nouveau` avec des données invalides | 200, formulaire réaffiché avec la liste des erreurs | Oui |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | 303 vers `/equipements/2` | Oui, mais le code était 302 en séance 4 |
+| `GET /prets/3/retour` (route déclarée en POST seulement) | 405, texte brut de Flight : `Method Not Allowed. Allowed Methods are: POST, OPTIONS` | Oui, même code qu'en séance 4, mais sans la mise en page |
+| `php tests/modeles.php` | 15 vérifications OK, « Tous les tests sont réussis. » | Oui |
 
 ---
 
